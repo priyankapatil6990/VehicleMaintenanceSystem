@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Maintenance System - Complete Flow Documentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #27ae60;
+            margin-top: 30px;
+        }
+        h4 {
+            color: #8e44ad;
+            margin-top: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #ecf0f1;
+        }
+        tr:hover {
+            background-color: #d5dbdb;
+        }
+        .code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+        .file-ref {
+            color: #e74c3c;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+        }
+        .flow-box {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Consolas', monospace;
+            white-space: pre-wrap;
+            font-size: 12px;
+        }
+        .note {
+            background-color: #fef9e7;
+            border-left: 4px solid #f39c12;
+            padding: 10px 15px;
+            margin: 15px 0;
+        }
+        .toc {
+            background-color: #eaf2f8;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .toc ul {
+            columns: 2;
+        }
+        .toc li {
+            margin: 5px 0;
+        }
+        .section-divider {
+            border: none;
+            height: 3px;
+            background: linear-gradient(to right, #3498db, #2ecc71, #9b59b6);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Vehicle Maintenance Reminder System</h1>
+<h2>Complete End-to-End Flow Documentation</h2>
+<p><strong>Generated:</strong> February 2026 | <strong>Version:</strong> 1.0</p>
+
+<hr class="section-divider">
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+    <h3>Table of Contents</h3>
+    <ul>
+        <li><a href="#architecture">1. System Architecture Overview</a></li>
+        <li><a href="#files">2. File Responsibility Matrix</a></li>
+        <li><a href="#vehicle">3. Vehicle Management Flows</a></li>
+        <li><a href="#maintenance">4. Maintenance Scheduling Flows</a></li>
+        <li><a href="#reminders">5. Reminder Flows</a></li>
+        <li><a href="#history">6. Service History Flows</a></li>
+        <li><a href="#reports">7. Report Generation Flows</a></li>
+        <li><a href="#backup">8. Settings & Backup Flows</a></li>
+        <li><a href="#lifecycle">9. Application Lifecycle</a></li>
+    </ul>
+</div>
+
+<hr class="section-divider">
+
+<!-- SECTION 1: ARCHITECTURE -->
+<h2 id="architecture">1. System Architecture Overview</h2>
+
+<h3>1.1 Layer Architecture</h3>
+<table>
+    <tr>
+        <th>Layer</th>
+        <th>Components</th>
+        <th>Responsibility</th>
+    </tr>
+    <tr>
+        <td><strong>Entry Point</strong></td>
+        <td>main.cpp, Application</td>
+        <td>Application bootstrap, command-line args, exception handling</td>
+    </tr>
+    <tr>
+        <td><strong>Presentation Layer</strong></td>
+        <td>Menu, UIManager, InputValidator</td>
+        <td>User interaction, display formatting, input validation</td>
+    </tr>
+    <tr>
+        <td><strong>Business Logic Layer</strong></td>
+        <td>VehicleManager, MaintenanceManager, ReminderManager, ReportGenerator</td>
+        <td>Core business rules, data processing, calculations</td>
+    </tr>
+    <tr>
+        <td><strong>Model Layer</strong></td>
+        <td>Vehicle, MaintenanceType, MaintenanceSchedule, ServiceRecord, Reminder, Date</td>
+        <td>Data structures, serialization, validation</td>
+    </tr>
+    <tr>
+        <td><strong>Persistence Layer</strong></td>
+        <td>FileManager, DataParser, DataValidator</td>
+        <td>File I/O, serialization, data integrity</td>
+    </tr>
+    <tr>
+        <td><strong>Storage</strong></td>
+        <td>vehicles.dat, types.dat, schedules.dat, history.dat</td>
+        <td>Persistent data storage files</td>
+    </tr>
+</table>
+
+<h3>1.2 Main Menu Structure</h3>
+<table>
+    <tr>
+        <th>Menu Option</th>
+        <th>Sub-Options</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td rowspan="6"><strong>1. Vehicle Management</strong></td>
+        <td>Add New Vehicle</td>
+        <td>Register a new vehicle in the system</td>
+    </tr>
+    <tr>
+        <td>Update Vehicle</td>
+        <td>Modify vehicle details (make, model, year)</td>
+    </tr>
+    <tr>
+        <td>Delete Vehicle</td>
+        <td>Remove vehicle and all associated data</td>
+    </tr>
+    <tr>
+        <td>View All Vehicles</td>
+        <td>Display list of all registered vehicles</td>
+    </tr>
+    <tr>
+        <td>Update Mileage</td>
+        <td>Update odometer reading</td>
+    </tr>
+    <tr>
+        <td>View Vehicle Details</td>
+        <td>Show complete vehicle information</td>
+    </tr>
+    <tr>
+        <td rowspan="6"><strong>2. Maintenance Scheduling</strong></td>
+        <td>Schedule New Maintenance</td>
+        <td>Create maintenance schedule for a vehicle</td>
+    </tr>
+    <tr>
+        <td>Complete Maintenance</td>
+        <td>Mark maintenance as done, record service</td>
+    </tr>
+    <tr>
+        <td>Reschedule Maintenance</td>
+        <td>Change due date or mileage</td>
+    </tr>
+    <tr>
+        <td>View All Schedules</td>
+        <td>List all maintenance schedules</td>
+    </tr>
+    <tr>
+        <td>Add Custom Maintenance Type</td>
+        <td>Create user-defined maintenance type</td>
+    </tr>
+    <tr>
+        <td>View Maintenance Types</td>
+        <td>List available maintenance types</td>
+    </tr>
+    <tr>
+        <td rowspan="3"><strong>3. View Reminders</strong></td>
+        <td>View All Reminders</td>
+        <td>Show all active reminders</td>
+    </tr>
+    <tr>
+        <td>View Overdue Only</td>
+        <td>Show only overdue maintenance</td>
+    </tr>
+    <tr>
+        <td>View Upcoming Only</td>
+        <td>Show upcoming maintenance</td>
+    </tr>
+    <tr>
+        <td rowspan="4"><strong>4. Service History</strong></td>
+        <td>View Vehicle History</td>
+        <td>Show service history for one vehicle</td>
+    </tr>
+    <tr>
+        <td>View All History</td>
+        <td>Show complete service history</td>
+    </tr>
+    <tr>
+        <td>Filter History</td>
+        <td>Filter by date, type, or cost</td>
+    </tr>
+    <tr>
+        <td>Export to CSV</td>
+        <td>Export history to spreadsheet</td>
+    </tr>
+    <tr>
+        <td rowspan="3"><strong>5. Reports</strong></td>
+        <td>Service Summary Report</td>
+        <td>Overview of all services for a vehicle</td>
+    </tr>
+    <tr>
+        <td>Cost Analysis Report</td>
+        <td>Cost breakdown by date range</td>
+    </tr>
+    <tr>
+        <td>Maintenance Frequency Report</td>
+        <td>Service frequency statistics</td>
+    </tr>
+    <tr>
+        <td rowspan="3"><strong>6. Settings & Backup</strong></td>
+        <td>Create Backup</td>
+        <td>Backup all data files</td>
+    </tr>
+    <tr>
+        <td>Restore from Backup</td>
+        <td>Restore data from backup</td>
+    </tr>
+    <tr>
+        <td>Export All Data to CSV</td>
+        <td>Export all data to CSV files</td>
+    </tr>
+    <tr>
+        <td><strong>7. Exit</strong></td>
+        <td>-</td>
+        <td>Save data and exit application</td>
+    </tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- SECTION 2: FILE MATRIX -->
+<h2 id="files">2. File Responsibility Matrix</h2>
+
+<table>
+    <tr>
+        <th>File</th>
+        <th>Type</th>
+        <th>Primary Responsibilities</th>
+        <th>Key Functions</th>
+    </tr>
+    <tr>
+        <td><span class="file-ref">main.cpp</span></td>
+        <td>Entry Point</td>
+        <td>Application entry, command-line processing, exception handling</td>
+        <td>main()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">Application.cpp</span></td>
+        <td>Controller</td>
+        <td>Application lifecycle, initialization, shutdown, manager coordination</td>
+        <td>initialize(), run(), shutdown(), saveAllData(), loadData()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">Menu.cpp</span></td>
+        <td>Presentation</td>
+        <td>All user interactions, menu navigation, flow orchestration</td>
+        <td>run(), handleMainMenu(), handleVehicleMenu(), handleAddVehicle(), etc.</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">UIManager.cpp</span></td>
+        <td>Presentation</td>
+        <td>Console output formatting, tables, prompts, messages</td>
+        <td>displayHeader(), displayVehicleTable(), displaySuccess(), confirmAction()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">InputValidator.cpp</span></td>
+        <td>Validation</td>
+        <td>Input validation, sanitization, interactive prompts</td>
+        <td>getValidatedString(), getValidatedInteger(), getValidatedDate(), validateVIN()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">Vehicle.cpp</span></td>
+        <td>Model</td>
+        <td>Vehicle data structure, serialization</td>
+        <td>getters, setters, toString(), toFileString(), fromFileString()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">VehicleManager.cpp</span></td>
+        <td>Business Logic</td>
+        <td>Vehicle CRUD operations, duplicate checking, indexing</td>
+        <td>addVehicle(), deleteVehicle(), updateMileage(), getVehicle()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">MaintenanceType.cpp</span></td>
+        <td>Model</td>
+        <td>Maintenance type definition with intervals</td>
+        <td>createOilChange(), createTireRotation(), etc.</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">MaintenanceSchedule.cpp</span></td>
+        <td>Model</td>
+        <td>Schedule data structure with status tracking</td>
+        <td>getters, setters, toFileString(), fromFileString()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">MaintenanceManager.cpp</span></td>
+        <td>Business Logic</td>
+        <td>Scheduling, completion, history management, filtering</td>
+        <td>scheduleMaintenance(), completeMaintenance(), getVehicleHistory(), filterByDateRange()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">ServiceRecord.cpp</span></td>
+        <td>Model</td>
+        <td>Service record data structure</td>
+        <td>getters, setters, toString(), toFileString()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">Reminder.cpp</span></td>
+        <td>Model</td>
+        <td>Reminder data structure with priority</td>
+        <td>isOverdue(), getDaysUntilDue(), getPriority()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">ReminderManager.cpp</span></td>
+        <td>Business Logic</td>
+        <td>Reminder generation, priority calculation</td>
+        <td>checkAllReminders(), calculatePriority(), getOverdueCount()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">ReportGenerator.cpp</span></td>
+        <td>Business Logic</td>
+        <td>Report generation, statistics calculation</td>
+        <td>generateServiceSummary(), generateCostAnalysis(), calculateTotalCost()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">Date.cpp</span></td>
+        <td>Utility</td>
+        <td>Date handling, parsing, formatting</td>
+        <td>getCurrentDate(), toString(), toFileString(), operator comparisons</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">DateCalculator.cpp</span></td>
+        <td>Utility</td>
+        <td>Date arithmetic, interval calculations</td>
+        <td>calculateNextDueDate(), calculateNextDueMileage(), isDateInRange()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">FileManager.cpp</span></td>
+        <td>Persistence</td>
+        <td>File I/O, backup/restore, CSV export</td>
+        <td>saveAllData(), loadAllData(), backupData(), exportToCSV()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">DataParser.cpp</span></td>
+        <td>Persistence</td>
+        <td>Serialization/deserialization</td>
+        <td>serializeVehicles(), parseVehicles(), toCSVRow()</td>
+    </tr>
+    <tr>
+        <td><span class="file-ref">DataValidator.cpp</span></td>
+        <td>Validation</td>
+        <td>Data integrity validation</td>
+        <td>validateVehicle(), validateSchedule()</td>
+    </tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- SECTION 3: VEHICLE MANAGEMENT -->
+<h2 id="vehicle">3. Vehicle Management Flows</h2>
+
+<h3>3.1 Add New Vehicle</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Display Header</td>
+        <td class="file-ref">Menu.cpp:131-133<br>UIManager.cpp:23-29</td>
+        <td>Show "ADD NEW VEHICLE" header and prompt for details</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Collect Make</td>
+        <td class="file-ref">InputValidator.cpp:227-241</td>
+        <td>getValidatedString("Make: ", 1, 50) - Validate length 1-50 chars</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Collect Model</td>
+        <td class="file-ref">InputValidator.cpp:227-241</td>
+        <td>getValidatedString("Model: ", 1, 50) - Validate length 1-50 chars</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Collect Year</td>
+        <td class="file-ref">InputValidator.cpp:160-166</td>
+        <td>getValidatedInteger("Year: ", 1900, 2030) - Validate range</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Collect VIN</td>
+        <td class="file-ref">InputValidator.cpp:268-288</td>
+        <td>validateVIN() - Must be 17 chars, no I/O/Q characters</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Collect Purchase Date</td>
+        <td class="file-ref">InputValidator.cpp:195-220</td>
+        <td>getValidatedDate() - Parse MM/DD/YYYY format</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Collect Mileage</td>
+        <td class="file-ref">InputValidator.cpp:160-166</td>
+        <td>getValidatedInteger("Mileage: ", 0, 999999)</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Create Vehicle Object</td>
+        <td class="file-ref">Vehicle.cpp:10-13</td>
+        <td>Vehicle(make, model, year, vin) constructor called</td>
+    </tr>
+    <tr>
+        <td>9</td>
+        <td>Check Duplicate VIN</td>
+        <td class="file-ref">VehicleManager.cpp:29</td>
+        <td>vinExists(vin) - Lookup in vinIndex map</td>
+    </tr>
+    <tr>
+        <td>10</td>
+        <td>Generate Vehicle ID</td>
+        <td class="file-ref">VehicleManager.cpp:31</td>
+        <td>generateVehicleId() - Returns nextVehicleId++</td>
+    </tr>
+    <tr>
+        <td>11</td>
+        <td>Add to Collection</td>
+        <td class="file-ref">VehicleManager.cpp:33</td>
+        <td>vehicles.push_back(vehicle)</td>
+    </tr>
+    <tr>
+        <td>12</td>
+        <td>Rebuild Indexes</td>
+        <td class="file-ref">VehicleManager.cpp:35</td>
+        <td>rebuildIndexes() - Update vehicleIdToIndex and vinIndex maps</td>
+    </tr>
+    <tr>
+        <td>13</td>
+        <td>Save to File</td>
+        <td class="file-ref">FileManager.cpp:75-85</td>
+        <td>saveVehicles() - Serialize and write to data/vehicles.dat</td>
+    </tr>
+    <tr>
+        <td>14</td>
+        <td>Display Success</td>
+        <td class="file-ref">UIManager.cpp:125-127</td>
+        <td>displaySuccess("Vehicle added successfully! ID: X")</td>
+    </tr>
+</table>
+
+<div class="note">
+    <strong>File Format (vehicles.dat):</strong><br>
+    <span class="code">1|Toyota|Camry|2023|1HGBH41JXMN109186|2023-01-15|15000</span><br>
+    Format: ID|Make|Model|Year|VIN|PurchaseDate|Mileage
+</div>
+
+<h3>3.2 Update Vehicle</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Display Vehicle List</td>
+        <td class="file-ref">Menu.cpp:163-173<br>UIManager.cpp:163-179</td>
+        <td>Show all vehicles with ID, name, mileage</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Select Vehicle by ID</td>
+        <td class="file-ref">Menu.cpp:174-183</td>
+        <td>Get vehicle ID from user, validate exists</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Get Vehicle Pointer</td>
+        <td class="file-ref">VehicleManager.cpp:42-50</td>
+        <td>getVehicle(id) - Lookup via vehicleIdToIndex map</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Update Make (optional)</td>
+        <td class="file-ref">Menu.cpp:185-189</td>
+        <td>If user enters value, vehicle->setMake(newMake)</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Update Model (optional)</td>
+        <td class="file-ref">Menu.cpp:190-194</td>
+        <td>If user enters value, vehicle->setModel(newModel)</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Update Year (optional)</td>
+        <td class="file-ref">Menu.cpp:195-197</td>
+        <td>If user enters value, vehicle->setYear(newYear)</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Save Changes</td>
+        <td class="file-ref">Menu.cpp:199</td>
+        <td>saveData() - Write all data to files</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Display Success</td>
+        <td class="file-ref">UIManager.cpp:125-127</td>
+        <td>displaySuccess("Vehicle updated successfully!")</td>
+    </tr>
+</table>
+
+<h3>3.3 Delete Vehicle (Cascade Delete)</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Display & Select Vehicle</td>
+        <td class="file-ref">Menu.cpp:204-223</td>
+        <td>Show list, get vehicle ID, validate exists</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Display Warning</td>
+        <td class="file-ref">UIManager.cpp:133-135</td>
+        <td>"This will also delete all associated schedules and history!"</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Confirm Deletion</td>
+        <td class="file-ref">UIManager.cpp:490-499</td>
+        <td>confirmDeletion("vehicle") - User must type 'y'</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Create Backup</td>
+        <td class="file-ref">FileManager.cpp:220-232</td>
+        <td>backupData() - Copy all data files with timestamp</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Delete Vehicle Schedules</td>
+        <td class="file-ref">MaintenanceManager.cpp:417-425</td>
+        <td>deleteVehicleSchedules(id) - Remove all schedules for vehicle</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Delete Vehicle History</td>
+        <td class="file-ref">MaintenanceManager.cpp:427-435</td>
+        <td>deleteVehicleHistory(id) - Remove all service records for vehicle</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Delete Vehicle</td>
+        <td class="file-ref">VehicleManager.cpp:61-71</td>
+        <td>deleteVehicle(id) - Erase from vector, rebuild indexes</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Save All Data</td>
+        <td class="file-ref">Menu.cpp:236</td>
+        <td>saveData() - Write vehicles, schedules, history to files</td>
+    </tr>
+</table>
+
+<div class="note">
+    <strong>Cascade Delete Order:</strong> Schedules &rarr; History &rarr; Vehicle<br>
+    This prevents orphaned records that reference a deleted vehicle.
+</div>
+
+<h3>3.4 Update Mileage</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Select Vehicle</td>
+        <td class="file-ref">Menu.cpp:252-272</td>
+        <td>Display list, get ID, show current mileage</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Validate New Mileage</td>
+        <td class="file-ref">InputValidator.cpp:160-166</td>
+        <td>Must be >= current mileage (odometer can't go backwards)</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Update in Manager</td>
+        <td class="file-ref">VehicleManager.cpp:139-151</td>
+        <td>updateMileage(id, newMileage) - Set new value</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Check Reminders</td>
+        <td class="file-ref">ReminderManager.cpp:9-17</td>
+        <td>checkAllReminders() - Mileage change may trigger new reminders</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Save Changes</td>
+        <td class="file-ref">Menu.cpp:279</td>
+        <td>saveData()</td>
+    </tr>
+</table>
+
+<h3>3.5 View All Vehicles</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Get All Vehicles</td>
+        <td class="file-ref">VehicleManager.cpp:90-92</td>
+        <td>getAllVehicles() - Returns copy of vehicles vector</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Display Table</td>
+        <td class="file-ref">UIManager.cpp:181-200</td>
+        <td>displayVehicleTable() - Formatted table with all columns</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Wait for User</td>
+        <td class="file-ref">UIManager.cpp:18-21</td>
+        <td>pauseScreen() - "Press Enter to continue..."</td>
+    </tr>
+</table>
+
+<h3>3.6 View Vehicle Details</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Select Vehicle</td>
+        <td class="file-ref">Menu.cpp:295-310</td>
+        <td>Display list, get ID</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Get Vehicle</td>
+        <td class="file-ref">VehicleManager.cpp:42-50</td>
+        <td>getVehicle(id)</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Display Details</td>
+        <td class="file-ref">UIManager.cpp:212-215<br>Vehicle.cpp:68-77</td>
+        <td>displayVehicleDetails() calls vehicle.toString()</td>
+    </tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- SECTION 4: MAINTENANCE SCHEDULING -->
+<h2 id="maintenance">4. Maintenance Scheduling Flows</h2>
+
+<h3>4.1 Schedule New Maintenance</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Select Vehicle</td>
+        <td class="file-ref">Menu.cpp:356-375</td>
+        <td>Display vehicle list, get vehicle ID</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Select Maintenance Type</td>
+        <td class="file-ref">Menu.cpp:377-381<br>UIManager.cpp:222-239</td>
+        <td>Display types (Oil Change, Tire Rotation, etc.), get type ID</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Get Maintenance Type</td>
+        <td class="file-ref">MaintenanceManager.cpp:76-90</td>
+        <td>getMaintenanceType(typeId) - Get intervals and cost</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Get Last Service Date</td>
+        <td class="file-ref">MaintenanceManager.cpp:317-327</td>
+        <td>getLastServiceDate(vehicleId, typeId) - Search history</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Get Last Service Mileage</td>
+        <td class="file-ref">MaintenanceManager.cpp:329-339</td>
+        <td>getLastServiceMileage(vehicleId, typeId) - Search history</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Calculate Due Date</td>
+        <td class="file-ref">DateCalculator.cpp</td>
+        <td>calculateNextDueDate(lastDate, interval) - Add days to last service</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Calculate Due Mileage</td>
+        <td class="file-ref">DateCalculator.cpp</td>
+        <td>calculateNextDueMileage(lastMileage, interval) - Add miles</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Create Schedule</td>
+        <td class="file-ref">MaintenanceManager.cpp:109-125</td>
+        <td>Create MaintenanceSchedule with PENDING status</td>
+    </tr>
+    <tr>
+        <td>9</td>
+        <td>Generate Schedule ID</td>
+        <td class="file-ref">MaintenanceManager.cpp:242-244</td>
+        <td>generateScheduleId() - Returns nextScheduleId++</td>
+    </tr>
+    <tr>
+        <td>10</td>
+        <td>Add to Collection</td>
+        <td class="file-ref">MaintenanceManager.cpp:122</td>
+        <td>schedules.push_back(schedule)</td>
+    </tr>
+    <tr>
+        <td>11</td>
+        <td>Rebuild Index</td>
+        <td class="file-ref">MaintenanceManager.cpp:123</td>
+        <td>rebuildScheduleIndex() - Update schedulesByVehicle map</td>
+    </tr>
+    <tr>
+        <td>12</td>
+        <td>Display Confirmation</td>
+        <td class="file-ref">UIManager.cpp:285-292</td>
+        <td>Show schedule ID, due date, due mileage, estimated cost</td>
+    </tr>
+    <tr>
+        <td>13</td>
+        <td>Save Data</td>
+        <td class="file-ref">FileManager.cpp:99-109</td>
+        <td>saveSchedules() - Write to data/schedules.dat</td>
+    </tr>
+</table>
+
+<h4>Default Maintenance Types</h4>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Mileage Interval</th>
+        <th>Time Interval</th>
+        <th>Est. Cost</th>
+    </tr>
+    <tr><td>1</td><td>Oil Change</td><td>5,000 mi</td><td>90 days</td><td>$45</td></tr>
+    <tr><td>2</td><td>Tire Rotation</td><td>7,500 mi</td><td>180 days</td><td>$25</td></tr>
+    <tr><td>3</td><td>Brake Inspection</td><td>12,000 mi</td><td>365 days</td><td>$50</td></tr>
+    <tr><td>4</td><td>Battery Check</td><td>15,000 mi</td><td>180 days</td><td>$0</td></tr>
+    <tr><td>5</td><td>Air Filter</td><td>15,000 mi</td><td>365 days</td><td>$30</td></tr>
+    <tr><td>6</td><td>Transmission Service</td><td>30,000 mi</td><td>730 days</td><td>$150</td></tr>
+    <tr><td>7</td><td>Coolant Flush</td><td>30,000 mi</td><td>730 days</td><td>$100</td></tr>
+    <tr><td>8</td><td>General Inspection</td><td>10,000 mi</td><td>365 days</td><td>$75</td></tr>
+</table>
+
+<h3>4.2 Complete Maintenance</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Display Pending Schedules</td>
+        <td class="file-ref">MaintenanceManager.cpp:188-196</td>
+        <td>getPendingSchedules() - Filter where status == PENDING</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Select Schedule</td>
+        <td class="file-ref">Menu.cpp:417-420</td>
+        <td>Get schedule ID from user</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Collect Service Date</td>
+        <td class="file-ref">InputValidator.cpp:195-220</td>
+        <td>getValidatedDate("Service Date: ")</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Collect Service Mileage</td>
+        <td class="file-ref">InputValidator.cpp:160-166</td>
+        <td>getValidatedInteger("Mileage at Service: ")</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Collect Service Provider</td>
+        <td class="file-ref">InputValidator.cpp:227-241</td>
+        <td>getValidatedString("Service Provider: ")</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Collect Actual Cost</td>
+        <td class="file-ref">InputValidator.cpp:168-190</td>
+        <td>getValidatedFloat("Actual Cost: ")</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Collect Notes</td>
+        <td class="file-ref">Menu.cpp:432</td>
+        <td>Optional notes field</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Create ServiceRecord</td>
+        <td class="file-ref">Menu.cpp:429-434</td>
+        <td>Populate ServiceRecord with collected data</td>
+    </tr>
+    <tr>
+        <td>9</td>
+        <td>Complete Maintenance</td>
+        <td class="file-ref">MaintenanceManager.cpp:247-267</td>
+        <td>completeMaintenance(scheduleId, record)</td>
+    </tr>
+    <tr>
+        <td>10</td>
+        <td>Mark Schedule COMPLETED</td>
+        <td class="file-ref">MaintenanceManager.cpp:253</td>
+        <td>schedule->setStatus(Status::COMPLETED)</td>
+    </tr>
+    <tr>
+        <td>11</td>
+        <td>Add to Service History</td>
+        <td class="file-ref">MaintenanceManager.cpp:263</td>
+        <td>serviceHistory.push_back(newRecord)</td>
+    </tr>
+    <tr>
+        <td>12</td>
+        <td>Update Vehicle Mileage</td>
+        <td class="file-ref">Menu.cpp:440-443</td>
+        <td>If service mileage > current, update vehicle</td>
+    </tr>
+    <tr>
+        <td>13</td>
+        <td>Schedule Next Occurrence</td>
+        <td class="file-ref">MaintenanceManager.cpp:269-280</td>
+        <td>Create new PENDING schedule based on intervals</td>
+    </tr>
+    <tr>
+        <td>14</td>
+        <td>Save All Data</td>
+        <td class="file-ref">Menu.cpp:454</td>
+        <td>saveData() - vehicles, schedules, history files</td>
+    </tr>
+</table>
+
+<div class="note">
+    <strong>State Transitions:</strong><br>
+    Schedule: PENDING &rarr; COMPLETED<br>
+    New ServiceRecord created<br>
+    New Schedule created with PENDING status for next occurrence
+</div>
+
+<h3>4.3 Reschedule Maintenance</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Display Pending Schedules</td>
+        <td class="file-ref">Menu.cpp:462-475</td>
+        <td>Show only PENDING schedules</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Select Schedule</td>
+        <td class="file-ref">Menu.cpp:476</td>
+        <td>Get schedule ID</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Choose Method</td>
+        <td class="file-ref">Menu.cpp:477-480</td>
+        <td>1. By Date or 2. By Mileage</td>
+    </tr>
+    <tr>
+        <td>4a</td>
+        <td>Option 1: New Date</td>
+        <td class="file-ref">MaintenanceManager.cpp:211-219</td>
+        <td>rescheduleMaintenance(id, newDate)</td>
+    </tr>
+    <tr>
+        <td>4b</td>
+        <td>Option 2: New Mileage</td>
+        <td class="file-ref">MaintenanceManager.cpp:221-229</td>
+        <td>rescheduleMaintenance(id, newMileage)</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Reset Status</td>
+        <td class="file-ref">MaintenanceManager.cpp:217/227</td>
+        <td>setStatus(Status::PENDING) - Reset if was marked overdue</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Save Changes</td>
+        <td class="file-ref">Menu.cpp:499</td>
+        <td>saveData()</td>
+    </tr>
+</table>
+
+<h3>4.4 Add Custom Maintenance Type</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Collect Name</td>
+        <td class="file-ref">Menu.cpp:510</td>
+        <td>getValidatedString("Name: ")</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Collect Description</td>
+        <td class="file-ref">Menu.cpp:511</td>
+        <td>getValidatedString("Description: ")</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Collect Mileage Interval</td>
+        <td class="file-ref">Menu.cpp:512</td>
+        <td>getValidatedInteger("Mileage Interval: ")</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Collect Time Interval</td>
+        <td class="file-ref">Menu.cpp:513</td>
+        <td>getValidatedInteger("Time Interval (days): ")</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Collect Estimated Cost</td>
+        <td class="file-ref">Menu.cpp:514</td>
+        <td>getValidatedFloat("Estimated Cost: ")</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Check Duplicate</td>
+        <td class="file-ref">MaintenanceManager.cpp:63</td>
+        <td>typeExists(name) - Check if name already used</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Generate Type ID</td>
+        <td class="file-ref">MaintenanceManager.cpp:105-107</td>
+        <td>generateTypeId() - Returns nextTypeId++</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Add to Collection</td>
+        <td class="file-ref">MaintenanceManager.cpp:71</td>
+        <td>maintenanceTypes.push_back(type)</td>
+    </tr>
+    <tr>
+        <td>9</td>
+        <td>Save Data</td>
+        <td class="file-ref">FileManager.cpp:87-97</td>
+        <td>saveMaintenanceTypes() - Write to data/types.dat</td>
+    </tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- SECTION 5: REMINDERS -->
+<h2 id="reminders">5. Reminder Flows</h2>
+
+<h3>5.1 View All Reminders</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Clear Existing Reminders</td>
+        <td class="file-ref">ReminderManager.cpp:11</td>
+        <td>reminders.clear()</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Get Pending Schedules</td>
+        <td class="file-ref">MaintenanceManager.cpp:188-196</td>
+        <td>getPendingSchedules() - All schedules with PENDING status</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>For Each Schedule</td>
+        <td class="file-ref">ReminderManager.cpp:50-100</td>
+        <td>Loop through all pending schedules</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Get Vehicle Info</td>
+        <td class="file-ref">VehicleManager.cpp:42-50</td>
+        <td>getVehicle(vehicleId) - Get current mileage</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Calculate Days Until Due</td>
+        <td class="file-ref">ReminderManager.cpp:70</td>
+        <td>dueDate - currentDate (negative if overdue)</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Calculate Miles Until Due</td>
+        <td class="file-ref">ReminderManager.cpp:71</td>
+        <td>dueMileage - currentMileage (negative if overdue)</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Determine Priority</td>
+        <td class="file-ref">ReminderManager.cpp:176-194</td>
+        <td>calculatePriority() - CRITICAL, HIGH, MEDIUM, LOW</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Create Reminder</td>
+        <td class="file-ref">ReminderManager.cpp:85-95</td>
+        <td>If overdue or upcoming, create Reminder object</td>
+    </tr>
+    <tr>
+        <td>9</td>
+        <td>Display Reminders</td>
+        <td class="file-ref">UIManager.cpp:382-400</td>
+        <td>displayReminderTable() - Show priority, vehicle, service, due date</td>
+    </tr>
+</table>
+
+<h4>Priority Calculation Rules</h4>
+<table>
+    <tr>
+        <th>Priority</th>
+        <th>Symbol</th>
+        <th>Condition</th>
+    </tr>
+    <tr>
+        <td>CRITICAL</td>
+        <td>[!!!]</td>
+        <td>Overdue by &gt;30 days OR &gt;1000 miles</td>
+    </tr>
+    <tr>
+        <td>HIGH</td>
+        <td>[!!]</td>
+        <td>Any overdue (negative days or miles)</td>
+    </tr>
+    <tr>
+        <td>MEDIUM</td>
+        <td>[!]</td>
+        <td>Due within 3 days OR 200 miles</td>
+    </tr>
+    <tr>
+        <td>LOW</td>
+        <td>[ ]</td>
+        <td>Due within 7 days OR 500 miles</td>
+    </tr>
+</table>
+
+<h3>5.2 View Overdue Only</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Generate All Reminders</td>
+        <td class="file-ref">ReminderManager.cpp:9-17</td>
+        <td>checkAllReminders()</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Filter Overdue</td>
+        <td class="file-ref">UIManager.cpp:348-363</td>
+        <td>if (reminder.isOverdue()) include in display</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Display</td>
+        <td class="file-ref">UIManager.cpp:361</td>
+        <td>displayReminderTable(overdue)</td>
+    </tr>
+</table>
+
+<h3>5.3 View Upcoming Only</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Generate All Reminders</td>
+        <td class="file-ref">ReminderManager.cpp:9-17</td>
+        <td>checkAllReminders()</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Filter Upcoming</td>
+        <td class="file-ref">UIManager.cpp:365-380</td>
+        <td>if (!reminder.isOverdue()) include in display</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Display</td>
+        <td class="file-ref">UIManager.cpp:378</td>
+        <td>displayReminderTable(upcoming)</td>
+    </tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- SECTION 6: SERVICE HISTORY -->
+<h2 id="history">6. Service History Flows</h2>
+
+<h3>6.1 View Vehicle History</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Select Vehicle</td>
+        <td class="file-ref">Menu.cpp:627-638</td>
+        <td>Display list, get vehicle ID</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Get Vehicle History</td>
+        <td class="file-ref">MaintenanceManager.cpp:306-315</td>
+        <td>getVehicleHistory(id) - Uses historyByVehicle index</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Sort by Date</td>
+        <td class="file-ref">MaintenanceManager.cpp:392-402</td>
+        <td>sortHistoryByDate(history, false) - Descending order</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Display History</td>
+        <td class="file-ref">UIManager.cpp:299-332</td>
+        <td>displayServiceHistory() - Table with date, mileage, cost, provider</td>
+    </tr>
+</table>
+
+<h3>6.2 Filter History</h3>
+<table>
+    <tr>
+        <th>Filter Type</th>
+        <th>Input</th>
+        <th>Function</th>
+        <th>File:Line</th>
+    </tr>
+    <tr>
+        <td>By Date Range</td>
+        <td>Start Date, End Date</td>
+        <td>filterByDateRange(records, start, end)</td>
+        <td class="file-ref">MaintenanceManager.cpp:357-366</td>
+    </tr>
+    <tr>
+        <td>By Maintenance Type</td>
+        <td>Type ID</td>
+        <td>filterByMaintenanceType(records, typeId)</td>
+        <td class="file-ref">MaintenanceManager.cpp:368-377</td>
+    </tr>
+    <tr>
+        <td>By Cost Range</td>
+        <td>Min Cost, Max Cost</td>
+        <td>filterByCostRange(records, min, max)</td>
+        <td class="file-ref">MaintenanceManager.cpp:379-389</td>
+    </tr>
+</table>
+
+<h3>6.3 Export to CSV</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Get Filename</td>
+        <td class="file-ref">Menu.cpp:688-697</td>
+        <td>Prompt for filename (default: service_history.csv)</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Validate Path</td>
+        <td class="file-ref">FileManager.cpp:344-353</td>
+        <td>validateFilePath() - No ".." path traversal</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Write CSV Header</td>
+        <td class="file-ref">DataParser.cpp</td>
+        <td>createServiceRecordCSVHeader()</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Write Records</td>
+        <td class="file-ref">DataParser.cpp</td>
+        <td>toCSVRow(record) for each record</td>
+    </tr>
+</table>
+
+<div class="note">
+    <strong>CSV Output Format:</strong><br>
+    <span class="code">RecordID,VehicleID,TypeID,ServiceDate,Mileage,Cost,Provider,Notes</span>
+</div>
+
+<hr class="section-divider">
+
+<!-- SECTION 7: REPORTS -->
+<h2 id="reports">7. Report Generation Flows</h2>
+
+<h3>7.1 Service Summary Report</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Select Vehicle</td>
+        <td class="file-ref">Menu.cpp:738-751</td>
+        <td>Display list, get vehicle ID</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Get Vehicle Info</td>
+        <td class="file-ref">ReportGenerator.cpp:17-19</td>
+        <td>vehicle->getDisplayInfo()</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Get Service History</td>
+        <td class="file-ref">ReportGenerator.cpp:22</td>
+        <td>getVehicleHistory(vehicleId)</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Calculate Total Services</td>
+        <td class="file-ref">ReportGenerator.cpp:24</td>
+        <td>history.size()</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Calculate Total Cost</td>
+        <td class="file-ref">ReportGenerator.cpp:124-130</td>
+        <td>calculateTotalCost() - Sum of all actualCost</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Calculate Average Cost</td>
+        <td class="file-ref">ReportGenerator.cpp:132-135</td>
+        <td>calculateAverageCost() - totalCost / count</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Calculate Cost by Type</td>
+        <td class="file-ref">ReportGenerator.cpp:137-150</td>
+        <td>calculateCostByType() - Map of type name to total cost</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Calculate Count by Type</td>
+        <td class="file-ref">ReportGenerator.cpp:152-165</td>
+        <td>calculateCountByType() - Map of type name to count</td>
+    </tr>
+    <tr>
+        <td>9</td>
+        <td>Identify Most Common</td>
+        <td class="file-ref">ReportGenerator.cpp:167-181</td>
+        <td>identifyMostCommonService() - Type with highest count</td>
+    </tr>
+    <tr>
+        <td>10</td>
+        <td>Display Report</td>
+        <td class="file-ref">UIManager.cpp:413-434</td>
+        <td>displayReport() - Formatted summary</td>
+    </tr>
+</table>
+
+<h4>ReportData Structure</h4>
+<table>
+    <tr>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+    <tr><td>vehicleId</td><td>int</td><td>Vehicle identifier</td></tr>
+    <tr><td>vehicleInfo</td><td>string</td><td>"2023 Toyota Camry"</td></tr>
+    <tr><td>reportGeneratedDate</td><td>Date</td><td>Current date</td></tr>
+    <tr><td>firstService</td><td>Date</td><td>Earliest service date</td></tr>
+    <tr><td>lastService</td><td>Date</td><td>Latest service date</td></tr>
+    <tr><td>totalServices</td><td>int</td><td>Number of service records</td></tr>
+    <tr><td>totalCost</td><td>float</td><td>Sum of all costs</td></tr>
+    <tr><td>averageCost</td><td>float</td><td>Average cost per service</td></tr>
+    <tr><td>mostCommonService</td><td>string</td><td>Type name with highest count</td></tr>
+    <tr><td>costByType</td><td>map&lt;string, float&gt;</td><td>Cost breakdown by type</td></tr>
+    <tr><td>countByType</td><td>map&lt;string, int&gt;</td><td>Count by type</td></tr>
+</table>
+
+<h3>7.2 Cost Analysis Report</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Select Vehicle</td>
+        <td class="file-ref">Menu.cpp:758-770</td>
+        <td>Display list, get vehicle ID</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Enter Date Range</td>
+        <td class="file-ref">Menu.cpp:773-775</td>
+        <td>Get start and end dates</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Get Vehicle History</td>
+        <td class="file-ref">ReportGenerator.cpp:56</td>
+        <td>getVehicleHistory(vehicleId)</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Filter by Date Range</td>
+        <td class="file-ref">ReportGenerator.cpp:57</td>
+        <td>filterByDateRange(history, start, end)</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Calculate Statistics</td>
+        <td class="file-ref">ReportGenerator.cpp:59-64</td>
+        <td>Same as Service Summary but on filtered data</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Display Report</td>
+        <td class="file-ref">UIManager.cpp:413-434</td>
+        <td>displayReport()</td>
+    </tr>
+</table>
+
+<h3>7.3 Maintenance Frequency Report</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Select Vehicle</td>
+        <td class="file-ref">Menu.cpp:783-795</td>
+        <td>Display list, get vehicle ID</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Generate Report</td>
+        <td class="file-ref">ReportGenerator.cpp:85-121</td>
+        <td>generateMaintenanceFrequency()</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Calculate Count by Type</td>
+        <td class="file-ref">ReportGenerator.cpp:100</td>
+        <td>calculateCountByType()</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Sort by Count</td>
+        <td class="file-ref">ReportGenerator.cpp:108-109</td>
+        <td>Sort descending by count</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Display</td>
+        <td class="file-ref">Menu.cpp:798</td>
+        <td>Output plain text report</td>
+    </tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- SECTION 8: BACKUP -->
+<h2 id="backup">8. Settings & Backup Flows</h2>
+
+<h3>8.1 Create Backup</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Ensure Backup Directory</td>
+        <td class="file-ref">FileManager.cpp:53-55</td>
+        <td>ensureBackupDirectory() - Create "backups/" if needed</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Generate Timestamp</td>
+        <td class="file-ref">FileManager.cpp:241-270</td>
+        <td>generateBackupFilename() - Format: YYYYMMDD_HHMMSS</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Backup vehicles.dat</td>
+        <td class="file-ref">FileManager.cpp:226</td>
+        <td>Copy to backups/vehicles_TIMESTAMP.dat</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Backup types.dat</td>
+        <td class="file-ref">FileManager.cpp:227</td>
+        <td>Copy to backups/types_TIMESTAMP.dat</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Backup schedules.dat</td>
+        <td class="file-ref">FileManager.cpp:228</td>
+        <td>Copy to backups/schedules_TIMESTAMP.dat</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Backup history.dat</td>
+        <td class="file-ref">FileManager.cpp:229</td>
+        <td>Copy to backups/history_TIMESTAMP.dat</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Display Success</td>
+        <td class="file-ref">UIManager.cpp:125-127</td>
+        <td>"Backup created successfully."</td>
+    </tr>
+</table>
+
+<h3>8.2 Restore from Backup</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>List Backups</td>
+        <td class="file-ref">FileManager.cpp:296-301</td>
+        <td>listBackups() - Show available timestamps</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Select Backup</td>
+        <td class="file-ref">Menu.cpp:845-848</td>
+        <td>Get timestamp from user</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Confirm Restore</td>
+        <td class="file-ref">UIManager.cpp:501-504</td>
+        <td>confirmRestoreBackup() - Warn about overwrite</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Restore Files</td>
+        <td class="file-ref">FileManager.cpp:272-294</td>
+        <td>restoreData() - Copy backup files to data/</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Reload Data</td>
+        <td class="file-ref">Application.cpp:145-163</td>
+        <td>loadData() - Reload all managers from files</td>
+    </tr>
+</table>
+
+<h3>8.3 Export All Data to CSV</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Output File</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Export Vehicles</td>
+        <td class="file-ref">FileManager.cpp:381-394</td>
+        <td>vehicles_export.csv</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Export Schedules</td>
+        <td class="file-ref">FileManager.cpp:396-409</td>
+        <td>schedules_export.csv</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Export History</td>
+        <td class="file-ref">FileManager.cpp:366-379</td>
+        <td>history_export.csv</td>
+    </tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- SECTION 9: LIFECYCLE -->
+<h2 id="lifecycle">9. Application Lifecycle</h2>
+
+<h3>9.1 Startup Flow</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Entry Point</td>
+        <td class="file-ref">main.cpp:24</td>
+        <td>main() called</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Create Application</td>
+        <td class="file-ref">main.cpp:27</td>
+        <td>Application app;</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Parse Arguments</td>
+        <td class="file-ref">main.cpp:30-35</td>
+        <td>Optional custom data/backup directories</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Initialize</td>
+        <td class="file-ref">Application.cpp:18-52</td>
+        <td>app.initialize()</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Display Welcome</td>
+        <td class="file-ref">Application.cpp:24-26</td>
+        <td>UIManager::displayHeader("VEHICLE MAINTENANCE...")</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Initialize Directories</td>
+        <td class="file-ref">Application.cpp:29-32</td>
+        <td>Create data/ and backups/ if needed</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Configure FileManager</td>
+        <td class="file-ref">Application.cpp:35-37</td>
+        <td>Set data and backup directories</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Load Data</td>
+        <td class="file-ref">Application.cpp:40-43</td>
+        <td>loadData() - Read all .dat files</td>
+    </tr>
+    <tr>
+        <td>9</td>
+        <td>Initialize Defaults</td>
+        <td class="file-ref">Application.cpp:43-44</td>
+        <td>If no data, load default maintenance types</td>
+    </tr>
+    <tr>
+        <td>10</td>
+        <td>Create Menu</td>
+        <td class="file-ref">Application.cpp:46</td>
+        <td>menu = new Menu(vm, mm, rm)</td>
+    </tr>
+    <tr>
+        <td>11</td>
+        <td>Run Application</td>
+        <td class="file-ref">Application.cpp:54-64</td>
+        <td>app.run() - Enters main event loop</td>
+    </tr>
+</table>
+
+<h3>9.2 Main Event Loop</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Display Main Menu</td>
+        <td class="file-ref">Menu.cpp:62-93</td>
+        <td>handleMainMenu() - Show 7 options</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Get User Choice</td>
+        <td class="file-ref">InputValidator.cpp:160-166</td>
+        <td>getValidatedInteger("Choice: ", 0, 7)</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Route to Handler</td>
+        <td class="file-ref">Menu.cpp:72-90</td>
+        <td>Switch on choice to appropriate handler</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Execute Action</td>
+        <td class="file-ref">Various</td>
+        <td>Handle submenu or action</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Loop</td>
+        <td class="file-ref">Menu.cpp:20</td>
+        <td>while (running) continue loop</td>
+    </tr>
+</table>
+
+<h3>9.3 Shutdown Flow</h3>
+<table>
+    <tr>
+        <th>Step</th>
+        <th>Action</th>
+        <th>File:Line</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>User Exits</td>
+        <td class="file-ref">Menu.cpp:882</td>
+        <td>Choice 7 - Exit selected</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Confirm Exit</td>
+        <td class="file-ref">UIManager.cpp:490-495</td>
+        <td>confirmAction("exit the application")</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Set Running False</td>
+        <td class="file-ref">Menu.cpp:884</td>
+        <td>running = false</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Save Data</td>
+        <td class="file-ref">Menu.cpp:886</td>
+        <td>saveData() - Write all data to files</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Exit Loop</td>
+        <td class="file-ref">Menu.cpp:20-22</td>
+        <td>while (running) condition now false</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Destructor</td>
+        <td class="file-ref">Application.cpp:13-15</td>
+        <td>~Application() calls shutdown()</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Final Save</td>
+        <td class="file-ref">Application.cpp:69</td>
+        <td>saveAllData() - Ensure all data saved</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Cleanup Menu</td>
+        <td class="file-ref">Application.cpp:72-74</td>
+        <td>delete menu</td>
+    </tr>
+    <tr>
+        <td>9</td>
+        <td>Cleanup FileManager</td>
+        <td class="file-ref">Application.cpp:77</td>
+        <td>FileManager::destroyInstance()</td>
+    </tr>
+    <tr>
+        <td>10</td>
+        <td>Exit Program</td>
+        <td class="file-ref">main.cpp:53</td>
+        <td>return 0</td>
+    </tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>10. Data Storage Files</h2>
+
+<table>
+    <tr>
+        <th>File</th>
+        <th>Location</th>
+        <th>Format</th>
+        <th>Content</th>
+    </tr>
+    <tr>
+        <td>vehicles.dat</td>
+        <td>data/</td>
+        <td>ID|Make|Model|Year|VIN|PurchaseDate|Mileage</td>
+        <td>All registered vehicles</td>
+    </tr>
+    <tr>
+        <td>types.dat</td>
+        <td>data/</td>
+        <td>ID|Name|Description|MileageInterval|TimeInterval|EstCost</td>
+        <td>Maintenance type definitions</td>
+    </tr>
+    <tr>
+        <td>schedules.dat</td>
+        <td>data/</td>
+        <td>ID|VehicleID|TypeID|DueDate|DueMileage|EstCost|Status</td>
+        <td>Maintenance schedules</td>
+    </tr>
+    <tr>
+        <td>history.dat</td>
+        <td>data/</td>
+        <td>ID|VehicleID|TypeID|ServiceDate|Mileage|Cost|Provider|Notes</td>
+        <td>Completed service records</td>
+    </tr>
+</table>
+
+<hr class="section-divider">
+
+<p style="text-align: center; color: #7f8c8d; margin-top: 50px;">
+    <em>Document generated for Vehicle Maintenance Reminder System v1.0</em><br>
+    <em>For support, refer to the source code or contact the development team.</em>
+</p>
+
+</body>
+</html>
